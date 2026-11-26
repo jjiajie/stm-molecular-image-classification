@@ -66,8 +66,6 @@ My contribution to the project focused on automated molecule classification. Thi
 
 The final experiments trained on manually labelled crops from the Helicene_Ag(111)020 scan and evaluated generalisation on independently labelled 008 and 021 scans. The consolidated analysis used 64 × 64 grayscale crops across four classes.
 
-The wider group workflow also included unsupervised feature analysis: molecular fingerprint extraction, PCA projection, KMeans/DBSCAN-style clustering, and geometric feature diagnostics.
-
 ### External evaluation snapshot
 
 | Model | 008 accuracy | 021 accuracy | Model description |
@@ -81,12 +79,6 @@ The 021 evaluation uses the fixed-ID/local-mask variant documented in the final 
 
 - [1018cnn_molecule_classifier_Jiajie_train_test_008_021(2).ipynb](notebooks/1018cnn_molecule_classifier_Jiajie_train_test_008_021%282%29.ipynb) — final four-layer CNN training and external evaluation workflow.
 - [1018resnet_molecule_classifier_Jiajie_train_test_008_021(1).ipynb](notebooks/1018resnet_molecule_classifier_Jiajie_train_test_008_021%281%29.ipynb) — final compact ResNet training, external evaluation, and full-image overlays.
-
-## Group analysis
-
-- [pca_clustering_notebook_group_member.ipynb](notebooks/pca_clustering_notebook_group_member.ipynb) — group-member PCA projection, clustering, and molecular feature analysis.
-- [resnet_molecule_classifier_Yihan_supplementary.ipynb](notebooks/resnet_molecule_classifier_Yihan_supplementary.ipynb) — supplementary two-channel ResNet experiment using crop and mask inputs.
-- [final_ads2002_groupcm1_notebook.ipynb](notebooks/final_ads2002_groupcm1_notebook.ipynb) — consolidated end-to-end project notebook.
 
 The notebooks are included primarily for inspection. Re-running them requires the original local data structure, manual labels, molecule crops, and the relevant Python/PyTorch environment.
 
