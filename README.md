@@ -1,8 +1,8 @@
-# STM Molecular Image Analysis and Classification
+# STM Molecular Image Analysis and Automated Classification
 
-**Portfolio snapshot · Status: Ongoing**
+**Portfolio snapshot · Status: Completed**
 
-This repository presents selected work from an ongoing group project using scanning tunnelling microscopy (STM) images to detect, crop, label, and classify molecular structures.
+This repository presents selected work from a completed group project using scanning tunnelling microscopy (STM) images to detect, crop, label, and automatically classify molecular structures.
 
 The repository is intended as a visual portfolio snapshot. The rendered notebook outputs and figures are included for review; the original STM data and full crop datasets are intentionally not included.
 
@@ -15,9 +15,9 @@ Molecule detection and segmentation
    ↓
 Image crops and manual labels
    ↓
-Class-balanced CNN training
+Automated classification with a four-layer CNN and compact ResNet-10
    ↓
-Training curves and classification diagnostics
+External-scan evaluation, confusion matrices, and prediction overlays
 ```
 
 ## Selected visual results
@@ -34,35 +34,62 @@ The segmentation workflow identifies candidate molecular objects and produces im
 
 ### Labelled objects and molecule crops
 
-The example below shows labelled molecular objects from the Ag111_APT_CO_044 dataset, illustrating the class structure and representative molecule crops used during dataset preparation.
+The project uses manually labelled molecular crops to inspect class structure and prepare a classification dataset.
 
 ![Labelled objects and class distribution](figures/classification_overview.png)
 
 ![Representative molecule crops grouped by class](figures/classification_crops.png)
 
+### Automated classification and external evaluation
+
+The final analysis compares a four-layer CNN with a compact ResNet-10-style classifier. Both models were trained on the 020 scan and evaluated on independent 008 and 021 scans.
+
+![CNN external evaluation confusion matrices](figures/external_cnn_confusion_matrices.png)
+
+![ResNet external evaluation confusion matrices](figures/external_resnet_confusion_matrices.png)
+
+The ResNet predictions were also mapped back onto the full 021 STM image to visualise the predicted molecular classes and candidates flagged for review.
+
+![ResNet prediction overlay on the 021 STM image](figures/resnet_021_prediction_overlay.png)
+
 ## My contribution
 
-My contribution focused on **molecule segmentation, manual labelling, and CNN-based classification**. This included:
+My contribution to the project focused on automated molecule classification. This included:
 
-- comparing segmentation parameters to improve molecule detection and reduce duplicate or unsuitable detections;
-- generating and reviewing molecular image crops from segmented STM images;
-- manually labelling molecular crops to prepare supervised classification data;
+- loading manually labelled molecule crops;
 - creating a stratified training/validation split;
-- applying grayscale normalisation and random rotation augmentation;
+- applying grayscale normalization and random rotation augmentation;
 - using class-balanced sampling during training;
-- defining and training a compact CNN in PyTorch; and
-- reviewing training curves, confusion matrices, and rotation robustness.
+- defining and training a four-layer CNN in PyTorch;
+- defining and training a compact ResNet-10-style model in PyTorch; and
+- reviewing training curves, external confusion matrices, rotation sensitivity, and full-image prediction overlays.
 
-For the Helicene STM image shown above, segmentation parameter refinement produced **366 candidate molecular crops**, which were subsequently reviewed and labelled for classification.
+The final experiments trained on manually labelled crops from the Helicene_Ag(111)020 scan and evaluated generalisation on independently labelled 008 and 021 scans. The consolidated analysis used 64 × 64 grayscale crops across four classes.
 
-The notebook currently documents an experiment using **366 manually labelled crops across four classes**. These are interim project results rather than a final benchmark, as the project is still ongoing.
+The wider group workflow also included unsupervised feature analysis: molecular fingerprint extraction, PCA projection, KMeans/DBSCAN-style clustering, and geometric feature diagnostics.
 
-## Notebook
+### External evaluation snapshot
 
-- [`cnn_molecule_classifier_Jiajie.ipynb`](notebooks/cnn_molecule_classifier_Jiajie.ipynb) — CNN classification workflow with rendered outputs.
+| Model | 008 accuracy | 021 accuracy | Model description |
+|---|---:|---:|---|
+| Four-layer CNN | 96.8% | 93.9% | Four convolutional stages with channels 32/64/128/256 |
+| Compact ResNet-10 | 99.2% | 95.3% | Four residual stages with channels 32/64/128/256 |
 
-The notebook is included primarily for inspection. Re-running it requires the original local data structure, manual labels, molecule crops, and the relevant Python/PyTorch environment.
+The 021 evaluation uses the fixed-ID/local-mask variant documented in the final ResNet analysis. These metrics are external-scan results rather than an internal validation estimate.
+
+## Final notebooks
+
+- [1018cnn_molecule_classifier_Jiajie_train_test_008_021(2).ipynb](notebooks/1018cnn_molecule_classifier_Jiajie_train_test_008_021%282%29.ipynb) — final four-layer CNN training and external evaluation workflow.
+- [1018resnet_molecule_classifier_Jiajie_train_test_008_021(1).ipynb](notebooks/1018resnet_molecule_classifier_Jiajie_train_test_008_021%281%29.ipynb) — final compact ResNet training, external evaluation, and full-image overlays.
+
+## Group analysis
+
+- [pca_clustering_notebook_group_member.ipynb](notebooks/pca_clustering_notebook_group_member.ipynb) — group-member PCA projection, clustering, and molecular feature analysis.
+- [resnet_molecule_classifier_Yihan_supplementary.ipynb](notebooks/resnet_molecule_classifier_Yihan_supplementary.ipynb) — supplementary two-channel ResNet experiment using crop and mask inputs.
+- [final_ads2002_groupcm1_notebook.ipynb](notebooks/final_ads2002_groupcm1_notebook.ipynb) — consolidated end-to-end project notebook.
+
+The notebooks are included primarily for inspection. Re-running them requires the original local data structure, manual labels, molecule crops, and the relevant Python/PyTorch environment.
 
 ## Project status
 
-**Ongoing.** This repository represents the current stage of the project. Future work may include refining manual labels, comparing segmentation settings more systematically, improving the validation design, and evaluating the classifier on additional STM images.
+**Completed.** The project developed and documented a workflow for STM image segmentation, manual labelling, and automated molecular classification using both CNN and ResNet models. This repository preserves selected notebooks, outputs, and figures for inspection.
